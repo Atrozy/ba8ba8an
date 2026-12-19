@@ -1,0 +1,117 @@
+ba8ba8an - recorded bird calls
+============================
+
+The screams in assets/calls are short clips cut from recordings that their authors share under free licences.
+Each clip was trimmed, filtered (high-pass, light noise reduction on the older tapes), faded and normalised.
+A clip stays under the licence of the recording it was cut from (most are share-alike).
+
+Note: the Tierstimmenarchiv (Animal Sound Archive, Museum fuer Naturkunde Berlin) pages give CC BY-SA 3.0;
+the same archive's catalogue on GBIF lists its media as CC BY-NC-SA 4.0. To be safe, treat those clips as
+non-commercial: share the app freely, but do not sell it with these recordings in it.
+
+African grey parrot (Psittacus erithacus)
+-----------------------------------------
+grey-1.ogg  "Whistle call"  (1.31 s, from 6.5 s of the source)
+    Recording: Graupapagei Rufe (Psittacus erithacus) - TSA:0419_Graupapagei_Rufe
+    Author:    Günter Tembrock
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3A0419_Graupapagei_Rufe&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+grey-2.ogg  "Anxious call"  (1.43 s, from 7.8 s of the source)
+    Recording: Psittacus erithacus (Grey parrot) - TSA:Psittacus_erithacus_Lue_55_1_0
+    Author:    Hans Lütgens
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APsittacus_erithacus_Lue_55_1_0&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+Monk parakeet / quaker (Myiopsitta monachus)
+--------------------------------------------
+quaker-1.ogg  "Chatter"  (2.96 s, from 15.8 s of the source)
+    Recording: Museo de Ciencias de Bahía Blanca - PdA - Cotorra
+    Author:    Museo de Ciencias de Bahía Blanca
+    Source:    Internet Archive  https://archive.org/details/15CotorraMuseoDeCienciasDeBahaBlancaArchivoSonoroPaseoDeAves
+    Licence:   CC BY-SA 4.0  http://creativecommons.org/licenses/by-sa/4.0/
+
+quaker-2.ogg  "Squawk series"  (2.32 s, from 20.2 s of the source)
+    Recording: Myiopsitta monachus (Monk parakeet) - TSA:Myiopsitta_monachus_V_1918_10_2
+    Author:    Günter Tembrock
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3AMyiopsitta_monachus_V_1918_10_2&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+quaker-3.ogg  "Group calls"  (2.78 s, from 3.5 s of the source)
+    Recording: Mönchsittich Gruppe Rufe (Myiopsitta monachus) - TSA:0871_Moenchsittich_Gruppe_Rufe
+    Author:    Günter Tembrock
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3A0871_Moenchsittich_Gruppe_Rufe&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+quaker-4.ogg  "Repeated squawks"  (2.76 s, from 36.3 s of the source)
+    Recording: Myiopsitta monachus (Monk parakeet) - TSA:Myiopsitta_monachus_Lue_55_1_0
+    Author:    Hans Lütgens
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3AMyiopsitta_monachus_Lue_55_1_0&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+Rose-ringed parakeet / ringneck (Psittacula krameri)
+----------------------------------------------------
+ringneck-1.ogg  "Typical calls"  (2.84 s, from 4.3 s of the source)
+    Recording: Perruche.ogg
+    Author:    Bubulcus
+    Source:    commons  https://commons.wikimedia.org/wiki/File:Perruche.ogg
+    Licence:   CC BY 3.0  https://creativecommons.org/licenses/by/3.0
+
+ringneck-2.ogg  "Wild calls (India)"  (2.94 s, from 13.6 s of the source)
+    Recording: Rose-ringed parakeet call recorded in August 2013 at Haripur, Sangli.wav
+    Author:    Sharadapte
+    Source:    commons  https://commons.wikimedia.org/wiki/File:Rose-ringed_parakeet_call_recorded_in_August_2013_at_Haripur%2C_Sangli.wav
+    Licence:   CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+ringneck-3.ogg  "Call series"  (2.39 s, from 10.0 s of the source)
+    Recording: Kleiner Alexandersittich Rufreihe (Psittacula krameri) - TSA:0699_Kleiner_Alexander_Sittich_Rufreihe
+    Author:    Günter Tembrock
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3A0699_Kleiner_Alexander_Sittich_Rufreihe&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+ringneck-4.ogg  "Tree-top call"  (1.24 s, from 13.7 s of the source)
+    Recording: Psittacula krameri - Rose-ringed Parakeet XC474519.mp3
+    Author:    Marie-Lan Taÿ Pamart
+    Source:    commons  https://commons.wikimedia.org/wiki/File:Psittacula_krameri_-_Rose-ringed_Parakeet_XC474519.mp3
+    Licence:   CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+Senegal parrot (Poicephalus senegalus)
+--------------------------------------
+senegal-1.ogg  "Calls"  (2.77 s, from 39.4 s of the source)
+    Recording: Poicephalus senegalus (Senegal parrot) - TSA:Poicephalus_senegalus_Lue_55_2_0
+    Author:    Hans Lütgens
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APoicephalus_senegalus_Lue_55_2_0&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+senegal-2.ogg  "Short calls"  (1.19 s, from 19.5 s of the source)
+    Recording: Poicephalus senegalus (Senegal parrot) - TSA:Poicephalus_senegalus_Lue_55_2_0
+    Author:    Hans Lütgens
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APoicephalus_senegalus_Lue_55_2_0&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+senegal-3.ogg  "Screech"  (0.71 s, from 27.4 s of the source)
+    Recording: Poicephalus senegalus (Senegal parrot) - TSA:Poicephalus_senegalus_V_2062_7_1
+    Author:    Günter Tembrock
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APoicephalus_senegalus_V_2062_7_1&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+senegal-4.ogg  "Whistle"  (0.63 s, from 49.9 s of the source)
+    Recording: Poicephalus senegalus (Senegal parrot) - TSA:Poicephalus_senegalus_V_2121_4_1
+    Author:    Günter Tembrock
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APoicephalus_senegalus_V_2121_4_1&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+Green-cheeked conure (Pyrrhura molinae)
+---------------------------------------
+conure-1.ogg  "Call series"  (2.13 s, from 20.0 s of the source)
+    Recording: Pyrrhura molinae molinae (Green-cheeked parakeet) - TSA:Pyrrhura_molinae_Lue_54_1_1
+    Author:    Hans Lütgens
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APyrrhura_molinae_Lue_54_1_1&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+conure-2.ogg  "Two calls"  (1.2 s, from 15.0 s of the source)
+    Recording: Pyrrhura molinae molinae (Green-cheeked parakeet) - TSA:Pyrrhura_molinae_Lue_54_1_1
+    Author:    Hans Lütgens
+    Source:    Tierstimmenarchiv Berlin  https://suche.tierstimmenarchiv.de/showdetails.html?unique_identifier=TSA%3APyrrhura_molinae_Lue_54_1_1&language=english
+    Licence:   CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
