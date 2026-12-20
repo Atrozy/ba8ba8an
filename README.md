@@ -45,6 +45,7 @@ Give each one your own parrot's name.
 ## Use
 
 - **Click the cage** to open or close it.
+- **Click the parrot icon** in the system tray to open the birds window.
 - **Right-click a bird or the cage** for the menu: birds, names, words, screams, timer, quiet time, quit.
 - **Drag a bird** to carry it. **Drag the cage** along the taskbar to move it.
 
