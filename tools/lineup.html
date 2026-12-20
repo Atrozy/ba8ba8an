@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ba8ba8an — the nine birds</title>
+<style>
+  body { margin: 0; background: linear-gradient(160deg,#fbf6e8,#f1e6c8); font: 600 17px system-ui, "Segoe UI", sans-serif; color: #2b2d33; }
+  #row { display: grid; grid-template-columns: repeat(9, 1fr); padding: 26px 18px 18px; }
+  figure { margin: 0; text-align: center; }
+  canvas { width: 138px; height: 138px; }
+  small { display: block; font-weight: 400; font-size: 12.5px; color: #7b7566; margin-top: 2px; }
+</style>
+<body><div id="row"></div>
+<script src="../renderer/bird.js"></script>
+<script>
+  const names = { grey: 'Mido', quaker: 'Bosaynet', quaker2: 'Bassant', quaker3: 'Bolbol', quaker4: 'Bassanta', ringneck: 'Mar3y', ringneck2: 'Baby Mar3y', senegal: 'Felfel', conure: 'Koko and S' };
+  const kinds = { grey: 'African grey', quaker: 'Blue quaker', quaker2: 'Blue quaker', quaker3: 'Blue quaker', quaker4: 'Blue quaker', ringneck: 'Blue ringneck', ringneck2: 'Baby ringneck', senegal: 'Senegal', conure: 'Pineapple conure' };
+  for (const id of Object.keys(names)) {
+    const f = document.createElement('figure');
+    const c = document.createElement('canvas'); const px = 138, d = 2;
+    c.width = c.height = px * d;
+    const g = c.getContext('2d'); const k = (px / 128) * d;
+    K.setBirdScale(k, id);
+    g.setTransform(k, 0, 0, k, (px * d) / 2 - 4 * k, 110 * k);
+    K.drawBird(g, K.poseDefaults(), id);
+    f.append(c, names[id]); const s = document.createElement('small'); s.textContent = kinds[id]; f.appendChild(s);
+    document.getElementById('row').appendChild(f);
+  }
+</script>

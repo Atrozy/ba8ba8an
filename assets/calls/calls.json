@@ -1,0 +1,124 @@
+{
+ "grey": [
+  {
+   "file": "grey-1.ogg",
+   "label": "Whistle call",
+   "dur": 1.31,
+   "gain": 0.58,
+   "credit": "Günter Tembrock, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "grey-2.ogg",
+   "label": "Anxious call",
+   "dur": 1.43,
+   "gain": 0.86,
+   "credit": "Hans Lütgens, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  }
+ ],
+ "quaker": [
+  {
+   "file": "quaker-1.ogg",
+   "label": "Chatter",
+   "dur": 2.96,
+   "gain": 0.64,
+   "credit": "Museo de Ciencias de Bahía Blanca, Internet Archive — CC BY-SA 4.0"
+  },
+  {
+   "file": "quaker-2.ogg",
+   "label": "Squawk series",
+   "dur": 2.32,
+   "gain": 0.63,
+   "credit": "Günter Tembrock, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "quaker-3.ogg",
+   "label": "Group calls",
+   "dur": 2.78,
+   "gain": 0.84,
+   "credit": "Günter Tembrock, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "quaker-4.ogg",
+   "label": "Repeated squawks",
+   "dur": 2.76,
+   "gain": 0.66,
+   "credit": "Hans Lütgens, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  }
+ ],
+ "ringneck": [
+  {
+   "file": "ringneck-1.ogg",
+   "label": "Typical calls",
+   "dur": 2.84,
+   "gain": 0.86,
+   "credit": "Bubulcus, commons — CC BY 3.0"
+  },
+  {
+   "file": "ringneck-2.ogg",
+   "label": "Wild calls (India)",
+   "dur": 2.94,
+   "gain": 1.0,
+   "credit": "Sharadapte, commons — CC BY-SA 4.0"
+  },
+  {
+   "file": "ringneck-3.ogg",
+   "label": "Call series",
+   "dur": 2.39,
+   "gain": 0.66,
+   "credit": "Günter Tembrock, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "ringneck-4.ogg",
+   "label": "Tree-top call",
+   "dur": 1.24,
+   "gain": 1.0,
+   "credit": "Marie-Lan Taÿ Pamart, commons — CC BY-SA 4.0"
+  }
+ ],
+ "senegal": [
+  {
+   "file": "senegal-1.ogg",
+   "label": "Calls",
+   "dur": 2.77,
+   "gain": 0.8,
+   "credit": "Hans Lütgens, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "senegal-2.ogg",
+   "label": "Short calls",
+   "dur": 1.19,
+   "gain": 0.91,
+   "credit": "Hans Lütgens, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "senegal-3.ogg",
+   "label": "Screech",
+   "dur": 0.71,
+   "gain": 0.52,
+   "credit": "Günter Tembrock, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "senegal-4.ogg",
+   "label": "Whistle",
+   "dur": 0.63,
+   "gain": 0.35,
+   "credit": "Günter Tembrock, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  }
+ ],
+ "conure": [
+  {
+   "file": "conure-1.ogg",
+   "label": "Call series",
+   "dur": 2.13,
+   "gain": 0.97,
+   "credit": "Hans Lütgens, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  },
+  {
+   "file": "conure-2.ogg",
+   "label": "Two calls",
+   "dur": 1.2,
+   "gain": 1.0,
+   "credit": "Hans Lütgens, Tierstimmenarchiv Berlin — CC BY-SA 3.0"
+  }
+ ]
+}

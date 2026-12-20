@@ -1,0 +1,28 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px 22px 20px; background: #f6f3ea; color: #2b2d33;
+  font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; }
+h1 { font-size: 19px; margin: 0 0 2px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+p.sub { margin: 0 0 12px; color: #6a6d75; font-size: 13px; }
+label.cap, .cap { display: block; font-weight: 600; font-size: 12px; letter-spacing: .03em; text-transform: uppercase; color: #7b7e86; margin: 14px 0 6px; }
+.row { display: flex; gap: 8px; align-items: center; }
+input[type=text], input[type=number], input[type=time] { flex: 1; min-width: 0; padding: 8px 12px; border: 1.5px solid #cfcabb; border-radius: 10px;
+  background: #fffdf7; font: inherit; color: inherit; outline: none; }
+input[type=number] { flex: 0 0 84px; }
+input[type=time] { flex: 0 0 136px; }
+input:focus { border-color: #d9382c; box-shadow: 0 0 0 3px rgba(217,56,44,.15); }
+button { padding: 8px 16px; border: 0; border-radius: 10px; background: #d9382c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+button:hover { background: #c22e23; }
+button.soft { background: #e9e4d6; color: #2b2d33; }
+button.soft:hover { background: #ded8c6; }
+button.ghost { background: transparent; color: #8a8d95; padding: 4px 8px; font-size: 16px; line-height: 1; }
+button.ghost:hover { color: #d9382c; background: rgba(217,56,44,.08); }
+button:disabled { opacity: .45; cursor: default; }
+.card { background: #fffdf7; border: 1.5px solid #e2ddcf; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+.hint { font-size: 12.5px; color: #6a6d75; margin: 8px 0 0; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: #d9382c; margin: 0; }
+.status { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; display: flex; align-items: center; gap: 10px; }
+.status span { flex: 1; font-weight: 600; }
+.status[hidden] { display: none; }

@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ba8ba8an pose sheet</title>
+<style>
+  body { margin: 0; background: #fff; font: 12px system-ui, sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols,6), var(--cs,230px)); }
+  .cell { position: relative; height: var(--cs,230px); border: 1px solid rgba(128,128,128,.25); }
+  .cell.dark { background: #1f2430; color: #ddd; }
+  .cell.photo { background: linear-gradient(135deg,#2b6cb0,#63b3ed 45%,#f6ad55); }
+  .cell span { position: absolute; left: 6px; top: 4px; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+<div class="grid" id="grid"></div>
+<script src="../renderer/bird.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const U = parseFloat(params.get('u') || '1.25');
+  const CS = parseInt(params.get('c') || '230');
+  const ONLY = (params.get('only') || '').split(',').filter(Boolean);
+  document.documentElement.style.setProperty('--cs', CS + 'px');
+  const POSES = [
+    ['idle', {}],
+    ['idle left', { facing: -1 }],
+    ['alert', { neck: 1, pupil: 0.6, headRot: -0.12, crest: 0.5 }],
+    ['bob down', { headDX: 5, headDY: 9, headRot: 0.3, squash: 0.4 }],
+    ['fluffed', { fluff: 1, happy: 1 }],
+    ['asleep', { fluff: 0.8, blink: 1, headDY: 7, headDX: -4, headRot: 0.2, squash: 0.5, farFoot: 0 }],
+    ['talk', { beakOpen: 1, neck: 0.4, pupil: 0.7 }],
+    ['blink half', { blink: 0.5 }],
+    ['look up', { headRot: -0.5, lookY: -1, lookX: 0.6 }],
+    ['look down', { headRot: 0.55, headDY: 4, lookY: 1 }],
+    ['scratch', { reach: 1, reachTo: 'head', headRot: 0.5, headDY: 6, blink: 0.7, bodyTilt: -0.05 }],
+    ['hold seed', { reach: 1, reachTo: 'chest', item: 'seed', itemAt: 'foot', headRot: 0.7, headDY: 10, headDX: 3 }],
+    ['walk a', { nearFoot: 1, sway: 1, headDX: 2 }],
+    ['walk b', { farFoot: 1, sway: -1, headDX: -2 }],
+    ['wing stretch', { wingOpen: 1, wingAngle: -0.8, tailFan: 1, reach: 0, bodyTilt: 0.1 }],
+    ['happy flap', { wingOpen: 1, wingAngle: 0.9, neck: 0.6, beakOpen: 0.5, pupil: 0.6 }],
+    ['half open', { wingOpen: 0.4, wingAngle: 0.5 }],
+    ['crouch (takeoff)', { squash: 1, bodyTilt: 0.35, wingOpen: 0.5, wingAngle: 0.7 }],
+    ['fly up', { flight: 1, wingOpen: 1, wingAngle: 0.95, tailFan: 0.6 }],
+    ['fly mid', { flight: 1, wingOpen: 1, wingAngle: 0.15, tailFan: 0.6 }],
+    ['fly down', { flight: 1, wingOpen: 1, wingAngle: -0.9, tailFan: 0.6 }],
+    ['fly + cursor', { flight: 1, wingOpen: 1, wingAngle: 0.7, item: 'cursor', tailFan: 0.4 }],
+    ['landing', { flight: 0.35, wingOpen: 1, wingAngle: 0.75, tailFan: 1, bodyTilt: -0.25, neck: 0.3 }],
+    ['berry in beak', { item: 'berry', beakOpen: 0.35 }],
+    ['peanut', { reach: 1, item: 'peanut', itemAt: 'foot', itemBite: 0.6, headRot: 0.7, headDY: 10, headDX: 3 }],
+    ['dance L', { sway: -1, bodyTilt: -0.12, headRot: -0.25, headDY: -3, nearFoot: 0.6, crest: 1, pupil: 0.6 }],
+    ['dance R', { sway: 1, bodyTilt: 0.14, headRot: 0.3, headDY: 6, headDX: 4, farFoot: 0.6, crest: 1, pupil: 0.6 }],
+    ['sing', { neck: 1, headRot: -0.4, beakOpen: 0.8, fluff: 0.3 }],
+    ['petted', { fluff: 0.7, happy: 1, headRot: 0.45, headDY: 8, headDX: 3, crest: 1 }],
+    ['note in beak', { item: 'note', beakOpen: 0.2, neck: 0.5 }],
+    ['crouch', { squash: 1 }],
+    ['tall', { squash: -1, neck: 1 }],
+    ['lean fwd', { bodyTilt: 0.4 }],
+    ['lean back', { bodyTilt: -0.25 }],
+    ['peck', { bodyTilt: 0.72, headRot: 0.85, headDY: 12, squash: 0.45 }],
+    ['eat reach', { bodyTilt: 0.78, headRot: 0.8, headDY: 13, squash: 0.5, beakOpen: 0.7 }],
+    ['preen', { headRot: 0.95, headDX: -2, headDY: 13, fluff: 0.35, bodyTilt: -0.04 }],
+    ['step near', { nfX: 5, nfY: 5.5, sway: -0.3 }],
+    ['step far', { ffX: -6, ffY: 5.5, nfX: 4, sway: 0.3 }],
+    ['stride', { nfX: 7, ffX: -7 }],
+    ['one leg sleep', { fluff: 0.85, squash: 0.5, blink: 1, headDY: 7, headDX: -4, headRot: 0.2, farFoot: 0.9 }],
+    ['held still', { dangle: 1, flight: 0.2, wingOpen: 1, wingAngle: 0.5, legSwing: 0 }],
+    ['held swing', { dangle: 1, flight: 0.3, wingOpen: 1, wingAngle: -0.4, legSwing: -1, bodyTilt: -0.2 }],
+    ['held fast', { dangle: 0.2, flight: 0.8, wingOpen: 1, wingAngle: 0.7, tailFan: 0.6 }],
+    ['touchdown', { flight: 0.3, wingOpen: 1, wingAngle: 0.8, tailFan: 1, bodyTilt: -0.28 }],
+    ['sway L', { sway: -1 }],
+    ['sway R', { sway: 1 }],
+    ['side stretch', { sideStretch: 1, tailFan: 1, tailAngle: 0.12, bodyTilt: 0.16, neck: 0.5, headRot: -0.08, sway: 0.5, blink: 0.75 }],
+    ['side 20', { sideStretch: 0.20, tailFan: 0.20, tailAngle: 0.024, bodyTilt: 0.032, neck: 0.10, sway: 0.10 }],
+    ['far 20', { sideStretch: -0.20, tailFan: 0.20, tailAngle: 0.024, bodyTilt: 0.032, neck: 0.10, sway: -0.10 }],
+    ['side 35', { sideStretch: 0.35, tailFan: 0.35, tailAngle: 0.042, bodyTilt: 0.056, neck: 0.17, sway: 0.17 }],
+    ['far 35', { sideStretch: -0.35, tailFan: 0.35, tailAngle: 0.042, bodyTilt: 0.056, neck: 0.17, sway: -0.17 }],
+    ['side 50', { sideStretch: 0.50, tailFan: 0.50, tailAngle: 0.060, bodyTilt: 0.080, neck: 0.25, sway: 0.25 }],
+    ['far 50', { sideStretch: -0.50, tailFan: 0.50, tailAngle: 0.060, bodyTilt: 0.080, neck: 0.25, sway: -0.25 }],
+    ['side 65', { sideStretch: 0.65, tailFan: 0.65, tailAngle: 0.078, bodyTilt: 0.104, neck: 0.33, sway: 0.33 }],
+    ['far 65', { sideStretch: -0.65, tailFan: 0.65, tailAngle: 0.078, bodyTilt: 0.104, neck: 0.33, sway: -0.33 }],
+    ['side 80', { sideStretch: 0.80, tailFan: 0.80, tailAngle: 0.096, bodyTilt: 0.128, neck: 0.40, sway: 0.40 }],
+    ['far 80', { sideStretch: -0.80, tailFan: 0.80, tailAngle: 0.096, bodyTilt: 0.128, neck: 0.40, sway: -0.40 }],
+    ['side far', { sideStretch: -1, tailFan: 1, tailAngle: 0.12, bodyTilt: 0.16, neck: 0.5, headRot: -0.08, sway: -0.5, blink: 0.75 }],
+    ['angel', { wingOpen: 0.62, wingAngle: 1, wingPitch: 0.8, bodyTilt: 0.38, neck: 0.9, headRot: -0.3, squash: 0.25, tailFan: 0.35, blink: 0.8 }],
+    ['angel half', { wingOpen: 0.4, wingAngle: 1, wingPitch: 0.4, bodyTilt: 0.2, neck: 0.5 }],
+    ['climb reach', { grip: 1, bodyTilt: -0.4, neck: 1, headRot: -0.8, beakOpen: 0.45, nfX: 8, nfY: 23, ffX: 18, ffY: 11, tailAngle: -0.1 }],
+    ['climb bite', { grip: 1, bodyTilt: -0.4, neck: 1, headRot: -0.8, beakOpen: 0, nfX: 8, nfY: 23, ffX: 18, ffY: 11, tailAngle: -0.1 }],
+    ['climb pull', { grip: 1, bodyTilt: -0.3, neck: 0.1, headRot: -0.45, headDY: 4, nfX: 8, nfY: 11, ffX: 18, ffY: 23, tailAngle: -0.1 }],
+    ['climb step', { grip: 1, bodyTilt: -0.34, neck: 0.5, headRot: -0.6, nfX: 5, nfY: 17, ffX: 18, ffY: 23, tailAngle: -0.1 }],
+    ['angel tall', { wingOpen: 0.7, wingAngle: 1, wingPitch: 1.0, bodyTilt: 0.1, neck: 1, squash: -0.4, headRot: -0.2 }],
+  ];
+  const grid = document.getElementById('grid');
+  document.documentElement.style.setProperty('--cols', params.get('cols') || '6');
+  // ?sp=quaker for one species, ?sp=all to put every species side by side (use with &only=...)
+  const SP = params.get('sp') || 'grey';
+  const SPS = SP === 'all' ? Object.keys(K.SPECIES) : SP.split(',');
+  const BG = params.get('bg');
+  const LIST = [];
+  for (const [name, pose] of POSES.filter(([n]) => !ONLY.length || ONLY.includes(n))) for (const sp of SPS) LIST.push([SPS.length > 1 ? sp + ' · ' + name : name, pose, sp]);
+  LIST.forEach(([name, pose, sp], i) => {
+    const cell = document.createElement('div');
+    const mode = BG !== null ? +BG : i % 3;
+    cell.className = 'cell' + (mode === 1 ? ' dark' : mode === 2 ? ' photo' : '');
+    const c = document.createElement('canvas');
+    const dpr = 2;
+    c.width = CS * dpr; c.height = CS * dpr;
+    c.style.width = CS + 'px'; c.style.height = CS + 'px';
+    const ctx = c.getContext('2d');
+    ctx.scale(dpr, dpr);
+    // perch line
+    ctx.strokeStyle = 'rgba(128,128,128,.6)';
+    ctx.beginPath(); ctx.moveTo(20, CS*0.74+0.5); ctx.lineTo(CS-20, CS*0.74+0.5); ctx.stroke();
+    ctx.translate(CS/2, CS*0.74);
+    ctx.scale(U, U);
+    if (pose.grip) { ctx.save(); ctx.strokeStyle = '#c9a23a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(14.5, -150); ctx.lineTo(14.5, 30); ctx.stroke(); ctx.restore(); }
+    const sc = params.get('real') === '1' ? K.SPECIES[sp].scale : 1;
+    ctx.scale(sc, sc);
+    K.setBirdScale(U * dpr * sc, sp); K.drawBird(ctx, pose, sp);
+    cell.appendChild(c);
+    const s = document.createElement('span'); s.textContent = name; cell.appendChild(s);
+    grid.appendChild(cell);
+  });
+</script>

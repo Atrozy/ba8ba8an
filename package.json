@@ -1,0 +1,60 @@
+{
+  "name": "ba8ba8an",
+  "productName": "ba8ba8an",
+  "version": "2.8.2",
+  "description": "ba8ba8an \u2014 an original desktop companion: parrots who live in a cage on your taskbar and fly out to perch on your windows.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node test/sim.js 1 2 && node test/sim.js 2 2 ringneck2,conure && node test/sim.js 3 2 senegal && node test/sim.js 4 2 quaker3,quaker4",
+    "pack": "electron-packager . ba8ba8an --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico --ignore=\"^/(test|tools|dist)\" --prune=true && node tools/update-yml.js",
+    "installer": "electron-builder --win nsis --prepackaged dist/ba8ba8an-win32-x64 --publish never"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "ba8ba8an",
+  "build": {
+    "appId": "ba8ba8an.DesktopBird",
+    "productName": "ba8ba8an",
+    "directories": {
+      "output": "dist/installer"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "ba8ba8an-Setup-${version}.${ext}",
+      "shortcutName": "ba8ba8an",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Atrozy",
+        "repo": "ba8ba8an"
+      }
+    ]
+  }
+}

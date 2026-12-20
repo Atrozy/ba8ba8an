@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';">
+<title>ba8ba8an — timer and quiet time</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chips button { padding: 4px 11px; font-size: 12.5px; }
+  .unit { color: #6a6d75; }
+</style>
+</head>
+<body>
+  <h1>Timer and quiet time</h1>
+  <p class="sub">A bird comes to tell you when the time is up.</p>
+
+  <div class="card">
+    <h2>Timer</h2>
+    <div class="row"><input type="number" id="tMin" min="1" max="1440" value="10"><span class="unit">minutes</span>
+      <input type="text" id="tText" maxlength="60" placeholder="What the bird says — Time's up!" dir="auto"></div>
+    <div class="chips" id="tChips"></div>
+    <div class="row" style="margin-top:10px"><button id="tStart">Start timer</button>
+      <label class="check" style="margin:0 0 0 6px"><input type="checkbox" id="tRepeat"> <span>Repeat when it ends</span></label></div>
+    <div class="status" id="tStatus" hidden><span></span><button class="soft" id="tCancel">Cancel</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Quiet time</h2>
+    <div class="row"><input type="number" id="qMin" min="1" max="1440" value="45"><span class="unit">minutes</span>
+      <button id="qStart">Start</button><button id="qOpen" class="soft">Until I end it</button></div>
+    <label class="check"><input type="checkbox" id="qAnnounce"> <span>Call me when it ends</span></label>
+    <div class="status" id="qStatus" hidden><span></span><button class="soft" id="qEnd">End</button></div>
+    <p class="hint">The birds go back to the cage and stay silent.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pomodoro</h2>
+    <div class="row"><input type="number" id="pFocus" min="1" max="600" value="25"><span class="unit">min focus</span>
+      <input type="number" id="pBreak" min="1" max="600" value="5"><span class="unit">min break</span>
+      <button id="pStart">Start</button></div>
+    <div class="status" id="pStatus" hidden><span></span><button class="soft" id="pStop">Stop</button></div>
+    <p class="hint">Quiet while you focus, a call for the break, and another to get back to work. It repeats until you stop it.</p>
+  </div>
+
+  <div class="card">
+    <h2>Quiet hours every day</h2>
+    <div class="row"><label class="check" style="margin:0"><input type="checkbox" id="hOn"> <span>From</span></label>
+      <input type="time" id="hFrom"><span class="unit">to</span><input type="time" id="hTo"></div>
+  </div>
+<script src="timer.js"></script>
+</body>
+</html>

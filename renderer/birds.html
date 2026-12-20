@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';">
+<title>ba8ba8an — birds</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+  #tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+  #tabs button { min-width: 0; padding: 6px 2px 7px; background: #ebe6d8; color: #2b2d33; border: 1.5px solid transparent; font-size: 11.5px; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; white-space: normal; line-height: 1.2; }
+  #tabs button:hover { background: #e2dccb; }
+  #tabs button.on { background: #fffdf7; border-color: #d9382c; }
+  #tabs canvas { width: 52px; height: 52px; }
+  #tabs .dot { position: absolute; top: 5px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #3fa34d; box-shadow: 0 0 0 2px #fffdf7; display: none; }
+  #tabs button.out .dot { display: block; }
+  .top { display: flex; gap: 14px; align-items: center; }
+  #portrait { width: 84px; height: 84px; flex: 0 0 84px; margin: -6px 0 -4px; }
+  .top .grow { flex: 1; min-width: 0; }
+  #kind { font-weight: 700; font-size: 16px; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 112px; overflow-y: auto; border-radius: 12px; background: #fff; border: 1.5px solid #e2ddcf; }
+  li { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-bottom: 1px solid #efeadd; }
+  li:last-child { border-bottom: 0; }
+  li .w { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  li.empty { color: #8a8d95; padding: 10px 14px; }
+  #calls { max-height: 150px; }
+  #calls li { cursor: pointer; padding: 6px 8px 6px 12px; }
+  #calls input { accent-color: #d9382c; margin: 0; }
+  #calls .w { font-weight: 500; }
+  #calls small { display: block; color: #8a8d95; font-size: 11px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+  #calls button { padding: 4px 10px; font-size: 12px; }
+  .foot { display: flex; gap: 16px; align-items: center; margin-top: 2px; font-size: 13px; }
+  select.snd { max-width: 150px; padding: 3px 6px; font-size: 12px; }
+  select { padding: 6px 8px; border: 1.5px solid #cfcabb; border-radius: 9px; background: #fffdf7; font: inherit; }
+</style>
+</head>
+<body>
+  <h1>Your birds</h1>
+  <p class="sub">Up to two can be out at a time.</p>
+  <div id="tabs"></div>
+  <div class="card">
+    <div class="top">
+      <canvas id="portrait"></canvas>
+      <div class="grow">
+        <div id="kind"></div>
+        <label class="check"><input type="checkbox" id="out"> <span>In my cage</span></label>
+      </div>
+    </div>
+    <label class="cap" for="name">Name</label>
+    <div class="row"><input type="text" id="name" maxlength="24" dir="auto"><button id="rename" class="soft">Rename</button></div>
+
+    <label class="cap" for="word">Words this bird knows</label>
+    <div class="row"><input type="text" id="word" maxlength="40" placeholder="e.g. Good morning" dir="auto"><button id="add">Add</button></div>
+    <ul id="list" style="margin-top:8px"></ul>
+    <p class="hint">Added words are known at once. They show as text above the bird's head. Pick a sound next to a word and it plays whenever the bird says it.</p>
+
+    <span class="cap">Scream</span>
+    <ul id="calls"></ul>
+    <div class="row" style="margin-top:8px"><button id="addCall" class="soft">+ Add a recording of my own parrot…</button></div>
+    <p class="hint">Pick a sound file (MP3, WAV, M4A, OGG…). It is used for this bird only; the first 8 seconds play.</p>
+  </div>
+  <div class="foot">
+    <label>They scream <select id="screams"><option value="never">never</option><option value="rare">now and then</option><option value="often">often</option></select></label>
+    <label class="check" style="margin:0"><input type="checkbox" id="showWords"> <span>Show words</span></label>
+  </div>
+<script src="bird.js"></script>
+<script src="birds.js"></script>
+</body>
+</html>

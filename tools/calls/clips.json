@@ -1,0 +1,192 @@
+[
+ {
+  "sp": "grey",
+  "id": "grey-1",
+  "src": "grey/tsa_0419_Graupapagei_Rufe.mp3",
+  "t": 6.45,
+  "d": 1.04,
+  "label": "Whistle call",
+  "hp": 300,
+  "nr": 0
+ },
+ {
+  "sp": "grey",
+  "id": "grey-2",
+  "src": "grey/tsa_Psittacus_erithacus_Lue0055_01.mp3",
+  "t": 7.84,
+  "d": 1.16,
+  "label": "Anxious call",
+  "hp": 500,
+  "nr": 0
+ },
+ {
+  "sp": "grey",
+  "id": "grey-3",
+  "src": "grey/tsa_Psittacus_erithacus_V1979_07.mp3",
+  "t": 29.11,
+  "d": 2.25,
+  "label": "Long scream",
+  "hp": 500,
+  "nr": 0
+ },
+ {
+  "sp": "grey",
+  "id": "grey-4",
+  "src": "grey/commons_Kampfgeschrei_Graupapagei.ogg",
+  "t": 0.52,
+  "d": 0.42,
+  "label": "Growl (battle cry)",
+  "hp": 150,
+  "nr": 0
+ },
+ {
+  "sp": "quaker",
+  "id": "quaker-1",
+  "src": "quaker/ia_15_Cotorra_Museo_de_Ciencias_de_Bahia_Blanca.wav",
+  "t": 15.8,
+  "d": 2.69,
+  "label": "Chatter",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "quaker",
+  "id": "quaker-2",
+  "src": "quaker/tsa_Myiopsitta_monachus_V1918_10.mp3",
+  "t": 20.16,
+  "d": 2.05,
+  "label": "Squawk series",
+  "hp": 600,
+  "nr": 8
+ },
+ {
+  "sp": "quaker",
+  "id": "quaker-3",
+  "src": "quaker/tsa_0871_Moenchsittich_Gruppe_Rufe.mp3",
+  "t": 3.49,
+  "d": 2.51,
+  "label": "Group calls",
+  "hp": 600,
+  "nr": 8
+ },
+ {
+  "sp": "quaker",
+  "id": "quaker-4",
+  "src": "quaker/tsa_Myiopsitta_monachus_Lue0055_01.mp3",
+  "t": 36.29,
+  "d": 2.49,
+  "label": "Repeated squawks",
+  "hp": 600,
+  "nr": 8
+ },
+ {
+  "sp": "ringneck",
+  "id": "ringneck-1",
+  "src": "ringneck/commons_Perruche.ogg",
+  "t": 4.27,
+  "d": 2.57,
+  "label": "Typical calls",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "ringneck",
+  "id": "ringneck-2",
+  "src": "ringneck/commons_Rose-ringed_parakeet_call_Haripur_Sangli_2013.wav",
+  "t": 13.64,
+  "d": 2.67,
+  "label": "Wild calls (India)",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "ringneck",
+  "id": "ringneck-3",
+  "src": "ringneck/tsa_0699_Kleiner_Alexander_Sittich_Rufreihe.mp3",
+  "t": 10.01,
+  "d": 2.12,
+  "label": "Call series",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "ringneck",
+  "id": "ringneck-4",
+  "src": "ringneck/commons_Psittacula_krameri_-_Rose-ringed_Parakeet_XC474519.mp3",
+  "t": 13.67,
+  "d": 0.97,
+  "label": "Tree-top call",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "senegal",
+  "id": "senegal-1",
+  "src": "senegal/tsa_Poicephalus_senegalus_Lue0055_02.mp3",
+  "t": 39.4,
+  "d": 2.5,
+  "label": "Calls",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "senegal",
+  "id": "senegal-2",
+  "src": "senegal/tsa_Poicephalus_senegalus_Lue0055_02.mp3",
+  "t": 19.53,
+  "d": 0.92,
+  "label": "Short calls",
+  "hp": 600,
+  "nr": 0
+ },
+ {
+  "sp": "senegal",
+  "id": "senegal-3",
+  "src": "senegal/tsa_Poicephalus_senegalus_V2062_07.mp3",
+  "t": 27.41,
+  "d": 0.44,
+  "label": "Screech",
+  "hp": 800,
+  "nr": 0
+ },
+ {
+  "sp": "senegal",
+  "id": "senegal-4",
+  "src": "senegal/tsa_Poicephalus_senegalus_V2121_04.mp3",
+  "t": 49.93,
+  "d": 0.36,
+  "label": "Whistle",
+  "hp": 800,
+  "nr": 8
+ },
+ {
+  "sp": "conure",
+  "id": "conure-1",
+  "src": "conure/tsa_Pyrrhura_molinae_Lue0054_01.mp3",
+  "t": 20.02,
+  "d": 1.86,
+  "label": "Call series",
+  "hp": 800,
+  "nr": 6
+ },
+ {
+  "sp": "conure",
+  "id": "conure-2",
+  "src": "conure/tsa_Pyrrhura_molinae_Lue0054_01.mp3",
+  "t": 14.99,
+  "d": 0.93,
+  "label": "Two calls",
+  "hp": 800,
+  "nr": 6
+ },
+ {
+  "sp": "conure",
+  "id": "conure-3",
+  "src": "conure/tsa_Pyrrhura_molinae_Lue0054_01.mp3",
+  "t": 25.37,
+  "d": 2.36,
+  "label": "Soft calls",
+  "hp": 800,
+  "nr": 6
+ }
+]

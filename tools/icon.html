@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="c" width="512" height="512"></canvas>
+<script src="../renderer/bird.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ctx = document.getElementById('c').getContext('2d');
+  const badge = q.get('badge') !== '0';
+  ctx.save();
+  ctx.beginPath(); ctx.arc(256, 256, 250, 0, Math.PI * 2); ctx.closePath();
+  if (badge) {
+    const g = ctx.createLinearGradient(0, 0, 512, 512);
+    g.addColorStop(0, '#ffe29a'); g.addColorStop(1, '#f39a3d');
+    ctx.fillStyle = g; ctx.fill();
+  }
+  ctx.clip();
+  const u = badge ? 6.6 : 9.4;
+  ctx.translate(256 - (badge ? 9 : 15) * u, 256 + (badge ? 62 : 76) * u);
+  ctx.scale(u, u);
+  K.drawBird(ctx, { headRot: -0.06, lookX: 0.5, neck: 0.15 });
+  ctx.restore();
+  if (badge) { ctx.beginPath(); ctx.arc(256, 256, 247, 0, Math.PI * 2); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(60,40,20,.55)'; ctx.stroke(); }
+</script>

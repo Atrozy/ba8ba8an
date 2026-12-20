@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ba8ba8an stretch wing on its own</title>
+<body style="margin:0;background:#fff">
+<canvas id="c" width="1600" height="700"></canvas>
+<script src="../renderer/bird.js"></script>
+<script>
+  // the stretched wing by itself at several stages: tools/wing.html?sp=conure
+  const q = new URLSearchParams(location.search);
+  const sp = q.get('sp') || 'grey';
+  const ctx = document.getElementById('c').getContext('2d');
+  const rig = K.rig(sp);
+  [0.2, 0.4, 0.6, 0.8, 1].forEach((s, i) => {
+    for (const near of [true, false]) {
+      ctx.save();
+      ctx.translate(230 + i * 300, near ? 90 : 440);
+      ctx.scale(3.4, 3.4);
+      ctx.rotate(0.46);
+      ctx.translate(near ? -3 : 3, near ? 19 : 20); rig.drawStretchWing(ctx, s, near);
+      ctx.restore();
+    }
+  });
+</script>

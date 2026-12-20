@@ -1,0 +1,34 @@
+# Builds the Windows installer and publishes it as a release.
+# Runs when a version tag is pushed, for example:  git tag v2.8.2 && git push origin v2.8.2
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: The tag must match the version in package.json
+        shell: bash
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          [ "$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME but package.json says $v"; exit 1; }
+      - run: npm ci
+      - run: npm run pack
+      - run: npm run installer
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist/installer
+          gh release create "$GITHUB_REF_NAME" ba8ba8an-Setup-*.exe ba8ba8an-Setup-*.exe.blockmap latest.yml \
+            --repo "$GITHUB_REPOSITORY" --title "ba8ba8an ${GITHUB_REF_NAME#v}" \
+            --notes "Installed copies (2.8.0 and later) update to this version on their own."
