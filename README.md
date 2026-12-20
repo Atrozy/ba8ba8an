@@ -2,7 +2,7 @@
 
 Desktop parrots for Windows. A small brass cage stands on your taskbar; click it and the birds wake, stretch, climb out and fly around your screen, perching on your windows.
 
-Nine birds to choose from (an African grey, blue quakers, blue ringnecks, a Senegal and a pineapple conure), up to two out at a time. You can name them, give them words that appear above their heads, pick their scream or add a recording of your own parrot, and set timers and quiet time.
+Nine birds to choose from (an African grey, blue quakers, blue ringnecks, a Senegal and a pineapple conure), up to two out at a time. You can name them, give them words that appear above their heads, pick their scream or add a recording of your own parrot, tie a sound to a word so it plays whenever the bird says it, and set timers and quiet time.
 
 ## Install
 
