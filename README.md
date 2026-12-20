@@ -12,7 +12,7 @@ Open **PowerShell** and paste:
 irm https://raw.githubusercontent.com/Atrozy/ba8ba8an/main/install.ps1 | iex
 ```
 
-It downloads the installer (about 117 MB), installs it for your user only (no administrator rights needed) and starts the app.
+It downloads the installer (about 117 MB), installs it for your user only (no administrator rights needed) and starts the app. You only do this once: after that the app keeps itself up to date.
 
 Prefer a normal download? Get `ba8ba8an-Setup-…exe` from [the latest release](https://github.com/Atrozy/ba8ba8an/releases/latest) and double-click it. The installer is not signed, so Windows may show "Windows protected your PC": choose **More info**, then **Run anyway**.
 
@@ -40,7 +40,8 @@ Give each one your own parrot's name.
 - **Scream like the real species.** Each kind has real recorded calls, and you choose which one, how often, or never.
 - **Use your own parrot's voice.** Add a recording of your bird as its scream, or tie a sound to a word so it plays whenever the bird says it.
 - **Follow your mouse** when you drag them, take treats, and sometimes steal your cursor.
-- **Stay out of the way** with a timer, quiet time and daily quiet hours.
+- **Stay out of the way** with a timer, quiet time and daily quiet hours. The cage can stand in front of your windows or behind them (Settings → **Keep the cage behind my windows**).
+- **Update themselves.** The app checks this page for a new version and downloads only what changed, usually a few MB.
 
 ## Use
 
@@ -55,7 +56,7 @@ Give each one your own parrot's name.
 
 **Does it work on Mac or Linux?** No, Windows 10 and 11 (64-bit) only.
 
-**Is it safe? Windows warned me.** The warning appears because the installer is not code-signed. The app works offline, counts key presses only to bob along (it never reads what you type) and keeps its data in `%APPDATA%\ba8ba8an`.
+**Is it safe? Windows warned me.** The warning appears because the installer is not code-signed. The only thing it uses the internet for is checking this GitHub page for updates. It counts key presses only to bob along (it never reads what you type) and keeps its data in `%APPDATA%\ba8ba8an`.
 
 **Does it slow my PC down?** It uses a small share of one processor core, less while the birds sleep.
 
